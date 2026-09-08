@@ -1,0 +1,10 @@
+{
+  "name": "storage",
+  "permissions": {
+    "android": [],
+    "ios": {}
+  },
+  "methods": ["set", "get", "remove", "clear", "keys"],
+  "hooks": [],
+  "events": []
+}
