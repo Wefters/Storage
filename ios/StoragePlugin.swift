@@ -1,5 +1,6 @@
 import Foundation
 
+/// Stores string values in a dedicated `UserDefaults` suite. The JavaScript side handles JSON encoding.
 final class StoragePlugin: WefterPlugin {
 
     private let suiteName = "dev.wefter.plugins.storage"
@@ -9,6 +10,7 @@ final class StoragePlugin: WefterPlugin {
         UserDefaults(suiteName: suiteName)
     }
 
+    /// Stores `value` under `key`.
     // @WefterMethod
     func set(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         guard let key = validatedKey(payload, callback) else { return }
@@ -27,6 +29,7 @@ final class StoragePlugin: WefterPlugin {
         resolve(callback, data: ["success": true])
     }
 
+    /// Reads the value stored under `key`; `null` when there is none.
     // @WefterMethod
     func get(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         guard let key = validatedKey(payload, callback) else { return }
@@ -43,6 +46,7 @@ final class StoragePlugin: WefterPlugin {
         }
     }
 
+    /// Deletes the value stored under `key`.
     // @WefterMethod
     func remove(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         guard let key = validatedKey(payload, callback) else { return }
@@ -56,6 +60,7 @@ final class StoragePlugin: WefterPlugin {
         resolve(callback, data: ["success": true])
     }
 
+    /// Deletes every value in the suite.
     // @WefterMethod
     func clear(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         guard let store = suite else {
@@ -67,12 +72,14 @@ final class StoragePlugin: WefterPlugin {
         resolve(callback, data: ["success": true])
     }
 
+    /// Every key in the suite.
     // @WefterMethod
     func keys(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         let domain = suite?.persistentDomain(forName: suiteName) ?? [:]
         resolve(callback, data: ["keys": Array(domain.keys)])
     }
 
+    /// A value as text: strings as they are, JSON-compatible values as JSON.
     private func stringify(_ value: Any) -> String {
         if let string = value as? String {
             return string
@@ -85,6 +92,8 @@ final class StoragePlugin: WefterPlugin {
         return String(describing: value)
     }
 
+    /// The trimmed `key` from the payload, or `nil` after rejecting the call when it is missing, empty or too
+    /// long.
     private func validatedKey(
         _ payload: [String: Any],
         _ callback: @escaping (Result<Any, Error>) -> Void

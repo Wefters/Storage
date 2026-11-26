@@ -5,9 +5,11 @@ import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Stores string values in a private `SharedPreferences` file. The JavaScript side handles JSON encoding. */
 class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         WefterPlugin(context, dispatcher) {
 
+    /** Stores `value` under `key`. */
     @WefterMethod
     fun set(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         val key = validateKey(payload, callback) ?: return
@@ -34,6 +36,7 @@ class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /** Reads the value stored under `key`; `null` when there is none. */
     @WefterMethod
     fun get(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         val key = validateKey(payload, callback) ?: return
@@ -46,6 +49,7 @@ class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /** Deletes the value stored under `key`. */
     @WefterMethod
     fun remove(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         val key = validateKey(payload, callback) ?: return
@@ -58,6 +62,7 @@ class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /** Deletes every stored value. */
     @WefterMethod
     fun clear(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         try {
@@ -68,6 +73,7 @@ class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /** Every stored key. */
     @WefterMethod
     fun keys(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         try {
@@ -81,6 +87,11 @@ class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /**
+     * The trimmed `key` from the payload, or `null` after rejecting the call when it is missing, empty or
+     * too
+     * long.
+     */
     private fun validateKey(payload: JSONObject, callback: (Result<Any>) -> Unit): String? {
         if (!payload.has("key") || payload.isNull("key")) {
             reject(callback, "KEY_REQUIRED", "A key is required.")
@@ -99,6 +110,7 @@ class StoragePlugin(context: Context, dispatcher: BridgeDispatcher) :
         return key
     }
 
+    /** The private preferences file that holds the values. */
     private fun prefs(): SharedPreferences =
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
