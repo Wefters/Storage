@@ -1,13 +1,14 @@
 {
   "name": "storage",
-  "manifestVersion": 1,
-  "wefter": ">=1.0 <2",
+  "manifestVersion": 6,
+  "wefter": ">=1.1.0-0 <2",
   "platforms": ["android", "ios"],
   "permissions": {
     "android": [],
     "ios": {}
   },
   "methods": ["set", "get", "remove", "clear", "keys"],
+  "backgroundMethods": ["set", "get", "remove", "clear", "keys"],
   "hooks": [],
   "events": []
 }
