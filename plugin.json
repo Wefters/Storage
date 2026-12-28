@@ -1,7 +1,7 @@
 {
   "name": "storage",
   "manifestVersion": 6,
-  "wefter": ">=1.1.0-0 <2",
+  "wefter": ">=1.1 <2",
   "platforms": ["android", "ios"],
   "permissions": {
     "android": [],
